@@ -28,10 +28,10 @@
 //! // One message, so the state learns the closing slide is over:
 //! Message::SidebarClosed => self.sidebar.closed(),
 //!
-//! fn nav_bar(&self) -> Option<Element<'_, cosmic::Action<Self::Message>>> {
+//! fn nav_bar(&self) -> Element<'_, cosmic::Action<Self::Message>> {
 //!     self.sidebar
 //!         .view(self.expanded_sidebar(), self.rail_sidebar(), Message::SidebarClosed)
-//!         .map(|element| element.map(cosmic::Action::App))
+//!         .map_or_else(|| widget::space().into(), |element| element.map(cosmic::Action::App))
 //! }
 //! ```
 

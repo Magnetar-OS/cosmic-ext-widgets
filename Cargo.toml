@@ -1,6 +1,6 @@
 [package]
 name = "cosmic-ext-widgets"
-version = "1.3.3"
+version = "1.3.4"
 edition = "2024"
 # MPL-2.0, like libcosmic whose widget patterns this crate extends, and like
 # the cosmic-pim substrate. The applications that link it are GPL-3.0-only
@@ -34,7 +34,7 @@ libcosmic = { git = "https://github.com/pop-os/libcosmic.git" }
 # The rail's fallback glyph is an entry's first grapheme, not its first
 # `char`. Already in every libcosmic build through cosmic-text, so this adds a
 # name to the manifest, not a crate to the build.
-unicode-segmentation = "1.13"
+unicode-segmentation = "1.14"
 # The return type of `Widget::a11y_nodes`, which libcosmic uses but does not
 # re-export. Named by the same git source as libcosmic, so cargo resolves the
 # very crate libcosmic and iced_core are built against — one `A11yTree` type

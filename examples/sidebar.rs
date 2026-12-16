@@ -112,15 +112,15 @@ impl cosmic::Application for App {
         (app, Task::none())
     }
 
-    /// `None`, so libcosmic pads nothing and draws no nav bar of its own —
-    /// [`Self::nav_bar`] draws it instead. It also means libcosmic's header
-    /// toggle is not shown, which is what we want: that toggle is binary and
-    /// this sidebar has three widths, so the example brings its own.
+    /// `None`, so libcosmic draws no nav bar of its own — [`Self::nav_bar`]
+    /// draws it instead. It also leaves `nav_bar_enabled` false, so libcosmic's
+    /// header toggle is not shown, which is what we want: that toggle is binary
+    /// and this sidebar has three widths, so the example brings its own.
     fn nav_model(&self) -> Option<&nav_bar::Model> {
         None
     }
 
-    fn nav_bar(&self) -> Option<Element<'_, cosmic::Action<Self::Message>>> {
+    fn nav_bar(&self) -> Element<'_, cosmic::Action<Self::Message>> {
         // `Shrink`, and capped as libcosmic caps its own: a nav bar is `Fill`
         // wide by default and would otherwise claim the whole row.
         let mut expanded = widget::nav_bar(&self.nav, Message::NavSelect)
@@ -139,9 +139,14 @@ impl cosmic::Application for App {
                     .on_press(Message::Settings),
             );
 
+        // libcosmic asks for the nav bar while its own nav-bar state is shown
+        // or sliding; the sidebar may already have left the tree by then.
         self.sidebar
             .view(expanded, rail, Message::SidebarClosed)
-            .map(|element| element.map(cosmic::Action::App))
+            .map_or_else(
+                || widget::space().into(),
+                |element| element.map(cosmic::Action::App),
+            )
     }
 
     fn header_start(&self) -> Vec<Element<'_, Self::Message>> {
@@ -215,7 +220,7 @@ impl App {
     /// on a small window does not lose the wide window's choice.
     fn toggle_sidebar(&mut self) {
         if self.core.is_condensed() {
-            self.core.nav_bar_toggle_condensed();
+            self.core.nav_bar_toggle();
         } else {
             match self.sidebar.mode() {
                 Mode::Expanded => self.rail = true,

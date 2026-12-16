@@ -8,6 +8,17 @@ It is consumed by git tag, so each version below is a tag of that name.
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-16
+
+### Changed
+
+- The lockfile builds against libcosmic `b3ce212`, where `Application::nav_bar`
+  returns an `Element` rather than an `Option`. The `SidebarState` docs and the
+  `sidebar` example show the new form: an absent sidebar becomes an empty
+  space. The example's condensed toggle uses `Core::nav_bar_toggle`, since
+  `nav_bar_toggle_condensed` is gone.
+- `unicode-segmentation` is required at 1.14.
+
 ## [1.3.3] - 2026-11-28
 
 ### Changed
