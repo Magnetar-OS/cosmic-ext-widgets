@@ -8,6 +8,15 @@ It is consumed by git tag, so each version below is a tag of that name.
 
 ## [Unreleased]
 
+## [1.3.5] - 2026-12-26
+
+### Changed
+
+- The minimum supported Rust version is 1.101.0, raised from 1.100.1. The
+  pinned toolchain and `rust-version` move together.
+- The lockfile builds against libcosmic `ea55b48` and the latest compatible
+  releases.
+
 ## [1.3.4] - 2026-12-16
 
 ### Changed
